@@ -280,7 +280,7 @@ Deferred:
 
 ## Milestone 6: Special Cases
 
-Status: not started
+Status: in progress
 
 Book coverage:
 
@@ -310,6 +310,18 @@ Acceptance:
 
 - Unsupported cases fail explicitly.
 - Supported special cases are documented and tested.
+
+Completed:
+
+- Added exported heat-source, insolation, and sky-object types for special-case support.
+- Added helpers for combining multiple heat sources and deriving apparent sky values.
+- Added optional world heat-source inputs and output fields so callers can model compact multiple-star irradiation without changing the default single-primary path.
+- Added explicit unsupported-input errors for empty, dark, and invalid-distance heat-source cases.
+- Added regression tests for combined irradiation, alien-sky apparent values, unsupported inputs, and a two-source world.
+
+Deferred:
+
+- Brown dwarfs, compact remnants, belts/clouds/Trojans, rogue planets, detailed unusual-world branches, and climate fine-tuning remain out of scope for this initial Milestone 6 slice.
 
 ## Milestone 7: Tables And Data Pipeline
 

@@ -22,6 +22,8 @@ type Hydrosphere struct {
 type Climate struct {
 	BlackbodyTemperature Kelvin
 	AverageTemperature   Kelvin
+	Insolation           float64
+	DominantHeatSourceID string
 	Albedo               float64
 	CarbonDioxide        Atmosphere
 	Class                string
@@ -53,6 +55,8 @@ type World struct {
 	Name           string
 	Planet         Planet
 	Primary        Star
+	HeatSources    []HeatSource
+	Sky            []SkyObject
 	OrbitalPeriod  Year
 	RotationPeriod Hour
 	Obliquity      float64
@@ -119,6 +123,7 @@ type WorldInput struct {
 	PlanetarySystem PlanetarySystem
 	Planet          Planet
 	Primary         Star
+	HeatSources     []HeatSource
 	OrbitalPeriod   Year
 	HasOrbital      bool
 	RotationPeriod  Hour
@@ -149,10 +154,11 @@ func NewWorld(input WorldInput, random *prng.PRNG) World {
 	}
 
 	world := World{
-		ID:      planet.ID,
-		Name:    planet.Name,
-		Planet:  planet,
-		Primary: primary,
+		ID:          planet.ID,
+		Name:        planet.Name,
+		Planet:      planet,
+		Primary:     primary,
+		HeatSources: append([]HeatSource(nil), input.HeatSources...),
 	}
 	if world.ID == "" {
 		world.ID = "W1"
@@ -187,9 +193,14 @@ func NewWorld(input WorldInput, random *prng.PRNG) World {
 	world.LocalYear = world.OrbitalPeriod
 	world.Trace.Add(TraceEntry{Step: "world.local-calendar"})
 
+	if len(world.HeatSources) == 0 {
+		world.HeatSources = []HeatSource{HeatSourceFromStar(input.PlanetarySystem.PrimaryID, primary, planet.Orbit.SemiMajorAxis)}
+	}
+
 	world.Hydrosphere = buildHydrosphere(input.Hydrosphere, planet, random)
-	world.Climate = buildClimate(input.Climate, planet, primary, world.Hydrosphere, random)
+	world.Climate = buildClimate(input.Climate, planet, primary, world.HeatSources, world.Hydrosphere, random)
 	world.Geophysics = buildGeophysics(input.Geophysics, planet, world, random)
+	world.Sky, _ = AlienSkies(world.HeatSources)
 
 	world.Atmosphere = input.Atmosphere
 	if !input.HasAtmosphere {
@@ -223,14 +234,22 @@ func buildHydrosphere(input HydrosphereInput, planet Planet, random *prng.PRNG) 
 	return hydrosphere
 }
 
-func buildClimate(input ClimateInput, planet Planet, primary Star, hydrosphere Hydrosphere, random *prng.PRNG) Climate {
+func buildClimate(input ClimateInput, planet Planet, primary Star, heatSources []HeatSource, hydrosphere Hydrosphere, random *prng.PRNG) Climate {
 	albedo := input.Albedo
 	if !input.HasAlbedo {
 		albedo = defaultAlbedo(planet, hydrosphere, random)
 	}
 	blackbody := input.BlackbodyTemperature
+	insolation := 0.0
+	dominantSourceID := ""
 	if !input.HasBlackbody {
-		blackbody = blackbodyTemperature(primary.Luminosity, planet.Orbit.SemiMajorAxis, albedo)
+		if combined, err := InsolationFromHeatSources(heatSources, albedo); err == nil {
+			blackbody = combined.BlackbodyTemperature
+			insolation = combined.Flux
+			dominantSourceID = combined.DominantSourceID
+		} else {
+			blackbody = blackbodyTemperature(primary.Luminosity, planet.Orbit.SemiMajorAxis, albedo)
+		}
 	}
 	carbonDioxide := input.CarbonDioxide
 	if !input.HasCarbonDioxide {
@@ -248,6 +267,8 @@ func buildClimate(input ClimateInput, planet Planet, primary Star, hydrosphere H
 	climate := Climate{
 		BlackbodyTemperature: blackbody,
 		AverageTemperature:   average,
+		Insolation:           insolation,
+		DominantHeatSourceID: dominantSourceID,
 		Albedo:               clampFloat(albedo, 0, 0.95),
 		CarbonDioxide:        carbonDioxide,
 		Class:                class,
