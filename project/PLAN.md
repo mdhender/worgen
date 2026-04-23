@@ -327,7 +327,7 @@ Deferred:
 
 - Brown dwarfs, compact remnants, rogue-planet world generation, detailed unusual-world branches, and climate fine-tuning remain explicit unsupported cases rather than generated branches.
 
-## Milestone 7: Tables And Data Pipeline [DONE]
+## Milestone 7 Phase 1: Tables And Data Pipeline [DONE]
 
 Status: complete
 
@@ -359,7 +359,7 @@ Deferred:
 
 - PDF table inventory, machine-readable source files, parser tooling, and generated Go accessors remain out of scope for this first slice.
 
-## Milestone 7 Phase 2: Table Inventory And Generated Accessors
+## Milestone 7 Phase 2: Table Inventory And Generated Accessors [TODO]
 
 Status: not started
 
