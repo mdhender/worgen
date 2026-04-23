@@ -329,7 +329,7 @@ Deferred:
 
 ## Milestone 7: Tables And Data Pipeline [DONE]
 
-Status: in progress
+Status: complete
 
 Deliverables:
 
