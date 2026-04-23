@@ -20,7 +20,7 @@ package main
 import "github.com/mdhender/worgen"
 
 func main() {
-    generator := worgen.NewGenerator(worgen.Options{Seed: 1})
+    generator := worgen.NewGenerator(worgen.Options{Seed1: 1, Seed2: 2})
     output := generator.Generate(worgen.Input{})
     _ = output
 }

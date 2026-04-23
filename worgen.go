@@ -1,24 +1,27 @@
 // Package worgen provides deterministic world-generation data structures for games.
 package worgen
 
-import "math/rand"
+import "github.com/mdhender/worgen/prng"
 
 // Options configures a Generator.
 type Options struct {
-	Seed int64
+	Seed1 uint64
+	Seed2 uint64
 }
 
 // Generator produces deterministic generated output.
 type Generator struct {
-	seed   int64
-	random *rand.Rand
+	seed1  uint64
+	seed2  uint64
+	random *prng.PRNG
 }
 
 // NewGenerator creates a generator using the supplied options.
 func NewGenerator(options Options) *Generator {
 	return &Generator{
-		seed:   options.Seed,
-		random: rand.New(rand.NewSource(options.Seed)),
+		seed1:  options.Seed1,
+		seed2:  options.Seed2,
+		random: prng.NewFromSeed(options.Seed1, options.Seed2),
 	}
 }
 
@@ -31,8 +34,9 @@ type Input struct{}
 //
 // The struct is expected to grow as generation stages are translated.
 type Output struct {
-	Seed     int64
-	Sequence int64
+	Seed1    uint64
+	Seed2    uint64
+	Sequence uint64
 }
 
 // Generate runs the current generator pipeline.
@@ -40,7 +44,8 @@ func (g *Generator) Generate(input Input) Output {
 	_ = input
 
 	return Output{
-		Seed:     g.seed,
-		Sequence: g.random.Int63(),
+		Seed1:    g.seed1,
+		Seed2:    g.seed2,
+		Sequence: g.random.Uint64(),
 	}
 }

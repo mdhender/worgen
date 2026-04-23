@@ -341,7 +341,8 @@ Early API sketch:
 package worgen
 
 type Options struct {
-    Seed int64
+    Seed1 uint64
+    Seed2 uint64
 }
 
 type Generator struct {
