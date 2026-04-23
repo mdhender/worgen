@@ -394,9 +394,9 @@ Deferred:
 - Compact binary export and engine-specific adapters remain optional future work.
 - Backward-compatibility schema fixtures can be expanded once the exported JSON schema stabilizes.
 
-## Milestone 9: Documentation And Examples
+## Milestone 9: Documentation And Examples [DONE]
 
-Status: not started
+Status: complete
 
 Deliverables:
 
@@ -413,6 +413,13 @@ Acceptance:
 
 - New users can generate useful output in under 10 lines of Go.
 - Maintainers can see which book procedures are implemented, partial, or not started.
+
+Completed:
+
+- Added package-level API documentation.
+- Added compile-tested Go examples for star maps, star systems, worlds, and JSON export.
+- Added sparse API notes, implementation coverage, and known limitations documents.
+- Updated README usage and CLI pointers while preserving the source website/version note.
 
 ## Test Strategy
 
