@@ -41,6 +41,11 @@ go run ./cmd/worgen -kind full -seed1 1 -seed2 2 -pretty
 - [Coverage](docs/coverage.md)
 - [Known limitations](docs/limitations.md)
 
+## Contributors
+
+- Michael D Henderson: project creator and maintainer.
+- OpenAI Codex: implementation and documentation assistance.
+
 ## License
 
 `worgen` is licensed under the GNU Affero General Public License version 3. See [COPYING](COPYING).
