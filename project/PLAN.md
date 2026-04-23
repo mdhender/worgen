@@ -359,6 +359,35 @@ Deferred:
 
 - PDF table inventory, machine-readable source files, parser tooling, and generated Go accessors remain out of scope for this first slice.
 
+## Milestone 7 Phase 2: Table Inventory And Generated Accessors
+
+Status: not started
+
+Deliverables:
+
+- Choose the machine-readable source format for table metadata and data.
+- Add a metadata-only table inventory before extracting any source table contents.
+- Add `cmd/worgencheck` for validating table metadata, ranges, gaps, overlaps, units, and compact source IDs.
+- Add generated Go accessors from synthetic or metadata-only fixtures first.
+- Add reproducibility checks for generated files.
+
+Tests:
+
+- Parser tests using synthetic fixtures.
+- Validator tests for malformed metadata, gaps, overlaps, duplicate IDs, and invalid units.
+- Snapshot tests for generated Go accessors from synthetic fixtures.
+
+Acceptance:
+
+- The table pipeline can validate and regenerate checked-in Go files deterministically.
+- Source metadata can be tracked without reproducing table contents or procedure text in docs or comments.
+- Real table data extraction remains reviewable as small follow-on slices.
+
+Deferred:
+
+- Full source table inventory and real table-backed replacement of heuristic generation remain later Phase 2 slices.
+- Detailed table-pipeline design may move to `project/TABLE_PIPELINE.md` once implementation begins.
+
 ## Milestone 8: Tooling And Game-Engine Integration [DONE]
 
 Status: complete
@@ -468,19 +497,33 @@ func (g *Generator) World(input WorldInput) (*World, error)
 
 Design note: keep inputs explicit and composable so engines can pin known values, run partial generation, or substitute their own content.
 
-## Initial Next Steps
+## Post-Bootstrap Roadmap
 
-1. Initialize the Go module and package skeleton.
-2. Implement deterministic dice and variation helpers.
-3. Create the source-traceability format.
-4. Inventory the PDF tables and formulas.
-5. Implement Milestone 1 with tests.
-6. Start Milestone 3 before Milestone 2 if the first user-facing feature is single-system generation rather than map generation.
+The initial Milestones 0-9 establish a deterministic library, CLI, JSON export path, sparse docs, and table-validation foundation. Next work should focus on replacing foundations and heuristics with reproducible data-backed generation while keeping documentation usage-focused.
+
+Immediate repository steps:
+
+1. Push the repository to GitHub.
+2. Add a baseline tag, such as `v0.1.0` or `milestone-0-9-foundation`.
+3. Add GitHub CI for `gofmt` and `go test ./...`.
+4. Open issues for deferred work rather than expanding milestones inline.
+
+Recommended next implementation slices:
+
+1. Start Milestone 7 Phase 2 with metadata-only table inventory and validator tooling.
+2. Add CLI JSON golden fixtures for schema compatibility.
+3. Add file-based CLI scenario input for pinned star, planet, and world values.
+4. Replace compact heuristic branches with table-backed data only after the validation/generation path is reproducible.
+
+Boundaries:
+
+- Continue avoiding reproduced source table contents or procedure explanations in docs and comments.
+- Keep unsupported special cases explicit until their data-backed branches are ready.
+- Prefer small PR-sized slices with tests and deterministic outputs.
 
 ## Open Decisions
 
-- Choose final module path.
 - Choose whether table source of truth should be YAML, JSON, CSV, or generated Go.
 - Decide how much provenance is exposed in public output versus internal traces.
-- Decide whether APIs should favor raw physical values, game-friendly classifications, or both.
-- Decide the first vertical slice: star-only generation, full single-system generation, or table/data extraction.
+- Decide the first stable JSON schema compatibility policy and versioning cadence.
+- Decide whether to split detailed table-pipeline design into `project/TABLE_PIPELINE.md` after Phase 2 starts.
