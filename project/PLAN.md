@@ -280,7 +280,7 @@ Deferred:
 
 ## Milestone 6: Special Cases
 
-Status: in progress
+Status: complete
 
 Book coverage:
 
@@ -318,10 +318,14 @@ Completed:
 - Added optional world heat-source inputs and output fields so callers can model compact multiple-star irradiation without changing the default single-primary path.
 - Added explicit unsupported-input errors for empty, dark, and invalid-distance heat-source cases.
 - Added regression tests for combined irradiation, alien-sky apparent values, unsupported inputs, and a two-source world.
+- Added exported special-feature types for asteroid belts, cometary clouds, Kuiper belts, Oort clouds, and Trojan groups.
+- Added special-feature validation helpers and copied validated features through planetary-system outputs.
+- Added explicit unsupported boundaries for rogue planets, brown dwarfs, neutron stars, black holes, flare stars, massive stars, and unknown unusual-star branches.
+- Added regression tests for minor-body features, Trojan requirements, rogue/invalid feature errors, unusual-star support boundaries, and planetary-system feature preservation.
 
 Deferred:
 
-- Brown dwarfs, compact remnants, belts/clouds/Trojans, rogue planets, detailed unusual-world branches, and climate fine-tuning remain out of scope for this initial Milestone 6 slice.
+- Brown dwarfs, compact remnants, rogue-planet world generation, detailed unusual-world branches, and climate fine-tuning remain explicit unsupported cases rather than generated branches.
 
 ## Milestone 7: Tables And Data Pipeline
 

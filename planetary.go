@@ -71,6 +71,7 @@ type PlanetarySystem struct {
 	PrimaryID  string
 	Disk       ProtoplanetaryDisk
 	Planets    []Planet
+	Features   []SpecialFeature
 	Trace      Trace
 }
 
@@ -132,6 +133,7 @@ type PlanetarySystemInput struct {
 	Disk               ProtoplanetaryDiskInput
 	Planets            []PlanetInput
 	PlanetCount        int
+	Features           []SpecialFeature
 	GenerateSatellites bool
 }
 
@@ -150,6 +152,7 @@ func NewPlanetarySystem(input PlanetarySystemInput, random *prng.PRNG) Planetary
 		StarSystem: input.StarSystem,
 		PrimaryID:  primaryID,
 		Disk:       buildProtoplanetaryDisk(input.Disk, primaryStar(input.StarSystem, primaryID), random),
+		Features:   append([]SpecialFeature(nil), input.Features...),
 	}
 	system.Trace.Add(TraceEntry{Step: "planetary.system"})
 
