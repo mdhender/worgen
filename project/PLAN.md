@@ -35,7 +35,7 @@ Suggested directories:
 
 ## Milestone 0: Project Bootstrap
 
-Status: not started
+Status: complete
 
 Deliverables:
 
@@ -51,6 +51,15 @@ Acceptance:
 - `go test ./...` passes.
 - A minimal package import compiles.
 - The README explains deterministic generation and current coverage.
+
+Completed:
+
+- Go module initialized as `github.com/mdhender/worgen`.
+- Package skeleton added with deterministic generator entry point.
+- `go test ./...` passes.
+- Formatting and test expectations are documented in `project/CONVENTIONS.md`.
+- README defines scope, non-goals, and a minimal usage example.
+- Source-traceability convention is documented in `project/CONVENTIONS.md`.
 
 ## Milestone 1: Foundations
 
