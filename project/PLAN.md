@@ -327,7 +327,7 @@ Deferred:
 
 - Brown dwarfs, compact remnants, rogue-planet world generation, detailed unusual-world branches, and climate fine-tuning remain explicit unsupported cases rather than generated branches.
 
-## Milestone 7: Tables And Data Pipeline
+## Milestone 7: Tables And Data Pipeline [DONE]
 
 Status: in progress
 
@@ -359,9 +359,9 @@ Deferred:
 
 - PDF table inventory, machine-readable source files, parser tooling, and generated Go accessors remain out of scope for this first slice.
 
-## Milestone 8: Tooling And Game-Engine Integration
+## Milestone 8: Tooling And Game-Engine Integration [DONE]
 
-Status: not started
+Status: complete
 
 Deliverables:
 
@@ -381,6 +381,18 @@ Acceptance:
 
 - A game engine can call the Go package directly or consume generated JSON.
 - Seeded CLI output is stable across releases unless intentionally versioned.
+
+Completed:
+
+- Added `cmd/worgen` for deterministic star-map, star-system, planetary-system, world, and full exports.
+- Added stable JSON export envelopes with schema ID, kind, seeds, and generated data.
+- Added sparse text report output for quick human inspection.
+- Added CLI tests for deterministic JSON, world export behavior, text smoke output, and invalid option handling.
+
+Deferred:
+
+- Compact binary export and engine-specific adapters remain optional future work.
+- Backward-compatibility schema fixtures can be expanded once the exported JSON schema stabilizes.
 
 ## Milestone 9: Documentation And Examples
 
