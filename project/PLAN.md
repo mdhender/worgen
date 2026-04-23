@@ -101,7 +101,7 @@ Completed:
 
 ## Milestone 2: Star Maps And Catalog Inputs
 
-Status: not started
+Status: complete
 
 Book coverage:
 
@@ -126,6 +126,17 @@ Acceptance:
 
 - A caller can create a deterministic synthetic stellar neighborhood.
 - A caller can provide known stars as fixed inputs.
+
+Completed:
+
+- Added `LightYear`, Cartesian and equatorial coordinate types, and coordinate conversion helpers.
+- Added catalog identifiers, fixed catalog star inputs, and spherical map volume primitives.
+- Added deterministic synthetic star-map population support with caller-specified count or density.
+- Added tests for coordinate conversion, volume containment, density count, fixed inputs, and a seeded golden map.
+
+Deferred:
+
+- Rich file import adapters and later stellar-system generation remain out of scope for this milestone.
 
 ## Milestone 3: Stellar Systems
 
