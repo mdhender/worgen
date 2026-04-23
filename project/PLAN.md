@@ -228,9 +228,9 @@ Deferred:
 
 - Detailed table-backed formation branches and surface-condition outputs remain out of scope for this milestone.
 
-## Milestone 5: World Surface Conditions
+## Milestone 5: World Surface Conditions [DONE]
 
-Status: not started
+Status: complete
 
 Book coverage:
 
@@ -265,6 +265,18 @@ Acceptance:
 
 - A caller can generate complete surface conditions for terrestrial worlds.
 - Output includes game-engine-friendly classifications and raw physical values.
+
+Completed:
+
+- Added exported `World`, `Hydrosphere`, `Climate`, `Geophysics`, `Biosphere`, and fixed-input types.
+- Added deterministic fallback generation for orbital period, rotation, obliquity, local calendar, blackbody temperature, water, geophysics, magnetic field, early/final atmosphere, albedo, carbon dioxide, life, and average temperature.
+- Reused the existing `Atmosphere` unit type for atmospheric pressure.
+- Added compact trace entries for the Milestone 5 world-surface stages.
+- Added helper, fixed-input, invariant, and seeded golden tests for surface-condition foundations.
+
+Deferred:
+
+- Detailed atmospheric composition, calendars beyond raw periods, and special-case climate tuning remain out of scope for this milestone.
 
 ## Milestone 6: Special Cases
 
