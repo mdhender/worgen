@@ -1,0 +1,375 @@
+# worgen Go Package Plan
+
+Goal: translate Jon F. Zeigler's *Architect of Worlds* procedures into a reusable Go package suitable for game engines, simulations, generators, and authoring tools.
+
+This plan tracks four parallel streams:
+
+- Code: typed Go APIs, deterministic generation, domain models, and package structure.
+- Tests: unit tests, golden tests, invariant/property tests, and worked-example checks.
+- Tables: machine-readable versions of book tables and coefficients.
+- Tooling: CLIs and developer tools for generating, validating, and exporting worlds.
+
+## Guiding Principles
+
+- Preserve procedure traceability back to the book by chapter, step, table, and formula.
+- Keep generation deterministic by accepting an explicit random source or seed.
+- Separate scientific/domain models from presentation, storage, game-engine adapters, and CLI concerns.
+- Prefer typed values and documented units over raw floats where practical.
+- Support both rolled/random generation and caller-selected/fixed inputs.
+- Treat the package as a library first; tools should be thin wrappers around public APIs.
+
+## Proposed Package Shape
+
+Initial module name: `github.com/mdhender/worgen`.
+
+Suggested directories:
+
+- `worgen`: public package for core types and high-level generation workflows.
+- `internal/units`: unit helpers, conversions, and common constants.
+- `internal/rand`: deterministic roller utilities for `d6`, `d100`, percentile dice, and expected-value variation.
+- `tables`: embedded/generated machine-readable tables from the book.
+- `cmd/worgen`: CLI for generating systems/worlds from seeds or input files.
+- `cmd/worgencheck`: CLI for validating tables, formulas, and examples.
+- `testdata/golden`: golden outputs for worked examples and seeded generation.
+- `docs`: design notes, source traceability, and implementation decisions.
+
+## Milestone 0: Project Bootstrap
+
+Status: not started
+
+Deliverables:
+
+- Initialize Go module.
+- Add package skeleton.
+- Add CI-friendly `go test ./...`.
+- Add lint/format expectations.
+- Add `README.md` with scope, non-goals, and a minimal example.
+- Add source-traceability conventions for citing book page/step/table IDs in comments and generated data.
+
+Acceptance:
+
+- `go test ./...` passes.
+- A minimal package import compiles.
+- The README explains deterministic generation and current coverage.
+
+## Milestone 1: Foundations
+
+Status: not started
+
+Scope:
+
+- Mathematical helpers.
+- Random number generation.
+- Units and constants.
+- Common result tracing.
+
+Deliverables:
+
+- Dice roller APIs for `d6`, `2d6`, `3d6`, `d100`, and `d%`.
+- Expected-value variation helpers for 5% and 10% ranges.
+- Common units for solar mass, luminosity, radius, AU, Earth mass/radius, kelvin, atmosphere, and years.
+- `Trace` or `Derivation` model that can record step/table/formula provenance.
+
+Tests:
+
+- Deterministic seeded roller tests.
+- Range tests for variation helpers.
+- Unit conversion tests.
+
+Acceptance:
+
+- All random generation can be reproduced from a seed.
+- Foundation APIs are independent of any specific star or planet procedure.
+
+## Milestone 2: Star Maps And Catalog Inputs
+
+Status: not started
+
+Book coverage:
+
+- The Science of Star Maps.
+- Building Star Catalogs and Maps.
+- Working with Astronomical Data.
+
+Deliverables:
+
+- Types for position, velocity if needed, distance, coordinates, and named catalog identifiers.
+- APIs for synthetic local stellar populations.
+- Optional import models for real catalog data.
+- Map volume selection primitives.
+
+Tests:
+
+- Coordinate conversion tests.
+- Density/range sanity checks.
+- Golden tests for small seeded map volumes.
+
+Acceptance:
+
+- A caller can create a deterministic synthetic stellar neighborhood.
+- A caller can provide known stars as fixed inputs.
+
+## Milestone 3: Stellar Systems
+
+Status: not started
+
+Book coverage:
+
+- Step One: Primary Star Mass.
+- Step Two: Stellar Multiplicity.
+- Step Three: Arrange Components.
+- Step Four: Star System Age.
+- Step Five: Star System Metallicity.
+- Step Six: Stellar Evolution.
+- Step Seven: Stellar Classification.
+- Step Eight: Stellar Orbital Parameters.
+
+Deliverables:
+
+- `Star`, `StarSystem`, `StellarComponent`, and orbital relationship types.
+- Main-sequence and evolved-star parameter calculations.
+- Multiplicity and component arrangement generation.
+- Stellar classification output.
+
+Tests:
+
+- Unit tests for each formula/table.
+- Invariant tests for physical ranges.
+- Seeded golden star-system tests.
+
+Acceptance:
+
+- A caller can generate or specify a stellar system through Step Eight.
+- Each generated value can be traced to source step/table/formula metadata.
+
+## Milestone 4: Planetary Systems
+
+Status: not started
+
+Book coverage:
+
+- Step Nine: Protoplanetary Disk.
+- Step Ten: Disk Instability.
+- Step Eleven: Core Accretion.
+- Step Twelve: Oligarchic Collision.
+- Step Thirteen: Planetary Orbital Radii.
+- Step Fourteen: Planetary Mass.
+- Step Fifteen: Orbital Eccentricity.
+- Step Sixteen: Physical Parameters.
+- Step Seventeen: Natural Satellites.
+
+Deliverables:
+
+- `PlanetarySystem`, `Orbit`, `Planet`, `Satellite`, and disk model types.
+- Generation workflows for disk, planet formation, orbital spacing, mass, eccentricity, radius, density, and satellites.
+- Hooks for callers to override or pin generated values.
+
+Tests:
+
+- Per-step formula and table tests.
+- Orbital ordering and spacing invariants.
+- Golden tests for seeded planetary systems.
+
+Acceptance:
+
+- A caller can generate planets and satellites around supported stellar systems.
+- Generated systems are stable, ordered, and reproducible.
+
+## Milestone 5: World Surface Conditions
+
+Status: not started
+
+Book coverage:
+
+- Step Eighteen: Orbital Period.
+- Step Nineteen: Rotation Period.
+- Step Twenty: Obliquity.
+- Step Twenty-One: Local Calendar.
+- Step Twenty-Two: Blackbody Temperature.
+- Step Twenty-Three: Water.
+- Step Twenty-Four: Geophysics.
+- Step Twenty-Five: Magnetic Field.
+- Step Twenty-Six: Early Atmosphere.
+- Step Twenty-Seven: Albedo.
+- Step Twenty-Eight: Carbon Dioxide.
+- Step Twenty-Nine: Presence of Life.
+- Step Thirty: Average Surface Temperature.
+- Step Thirty-One: Finalize Atmosphere.
+
+Deliverables:
+
+- `World`, `Atmosphere`, `Hydrosphere`, `Climate`, `Geophysics`, and `Biosphere` types.
+- Surface-condition generation workflow.
+- Habitability and descriptive classification helpers.
+
+Tests:
+
+- Per-step formula and table tests.
+- Range/invariant tests for atmosphere, temperature, water, and life outcomes.
+- Worked-example comparisons where available.
+
+Acceptance:
+
+- A caller can generate complete surface conditions for terrestrial worlds.
+- Output includes game-engine-friendly classifications and raw physical values.
+
+## Milestone 6: Special Cases
+
+Status: not started
+
+Book coverage:
+
+- Unusual Stars.
+- Planetary Systems for Non-Main Sequence Stars.
+- Planetary Systems for Multiple Stars.
+- Special Features for Planetary Systems.
+- Unusual Worlds.
+- Alien Skies.
+- Unlikely Worlds.
+- Fine-Tuning World Climate.
+
+Deliverables:
+
+- Brown dwarfs, giant stars, white dwarfs, neutron stars, black holes, flare stars, and massive stars where feasible.
+- Multiple heat-source support.
+- Asteroid, comet, Kuiper belt, Oort cloud, rogue planet, and Trojan support.
+- Alien-sky apparent size, brightness, and sky-color helpers.
+- Climate fine-tuning helpers.
+
+Tests:
+
+- Regression tests for special-case branches.
+- Invariant tests for unsupported or extreme inputs.
+
+Acceptance:
+
+- Unsupported cases fail explicitly.
+- Supported special cases are documented and tested.
+
+## Milestone 7: Tables And Data Pipeline
+
+Status: not started
+
+Deliverables:
+
+- Inventory of all tables, charts, coefficients, and decision tables in the PDF.
+- Machine-readable source files, likely YAML, JSON, CSV, or Go generated data.
+- Validation tool that checks table ranges, sort order, gaps, overlaps, and units.
+- Generated Go table accessors.
+
+Tests:
+
+- Table parser tests.
+- Validation tests for gaps and overlaps.
+- Snapshot tests for generated Go data.
+
+Acceptance:
+
+- Every implemented table has an ID, source page, source step, units, and validation rules.
+- Generated code is reproducible.
+
+## Milestone 8: Tooling And Game-Engine Integration
+
+Status: not started
+
+Deliverables:
+
+- `worgen` CLI for generating star maps, systems, planets, and worlds.
+- JSON export for game engines.
+- Optional compact binary export if needed later.
+- Optional adapters/examples for common engine workflows.
+- Human-readable report output for writers and referees.
+
+Tests:
+
+- CLI smoke tests.
+- Golden JSON output tests.
+- Backward compatibility tests for exported schemas once stabilized.
+
+Acceptance:
+
+- A game engine can call the Go package directly or consume generated JSON.
+- Seeded CLI output is stable across releases unless intentionally versioned.
+
+## Milestone 9: Documentation And Examples
+
+Status: not started
+
+Deliverables:
+
+- API documentation.
+- End-to-end examples:
+  - Generate a local star map.
+  - Generate one star system.
+  - Generate one habitable world.
+  - Generate JSON for game import.
+- Implementation coverage matrix by book section.
+- Known limitations document.
+
+Acceptance:
+
+- New users can generate useful output in under 10 lines of Go.
+- Maintainers can see which book procedures are implemented, partial, or not started.
+
+## Test Strategy
+
+Use several complementary test layers:
+
+- Unit tests: formulas, conversions, and table lookups.
+- Golden tests: seeded generation and worked examples.
+- Invariant tests: physical constraints such as positive mass, ordered orbits, and valid probability ranges.
+- Fuzz/property tests: random valid inputs should not panic and should produce bounded outputs.
+- CLI tests: generated output is valid, deterministic, and schema-compatible.
+
+## Table Translation Checklist
+
+For every table or chart translated from the book:
+
+- Assign a stable ID, such as `stellar.primary_mass`.
+- Record source page, section, step, and original table name.
+- Record units for each input and output column.
+- Capture closed/open interval semantics.
+- Add validation for gaps, overlaps, and monotonicity where relevant.
+- Add tests for boundary values.
+- Add at least one traceable example.
+
+## Public API Draft
+
+Early API sketch:
+
+```go
+package worgen
+
+type Options struct {
+    Seed int64
+}
+
+type Generator struct {
+    // Holds deterministic random source and generation settings.
+}
+
+func NewGenerator(opts Options) *Generator
+
+func (g *Generator) StarSystem(input StarSystemInput) (*StarSystem, error)
+func (g *Generator) PlanetarySystem(input PlanetarySystemInput) (*PlanetarySystem, error)
+func (g *Generator) World(input WorldInput) (*World, error)
+```
+
+Design note: keep inputs explicit and composable so engines can pin known values, run partial generation, or substitute their own content.
+
+## Initial Next Steps
+
+1. Initialize the Go module and package skeleton.
+2. Implement deterministic dice and variation helpers.
+3. Create the source-traceability format.
+4. Inventory the PDF tables and formulas.
+5. Implement Milestone 1 with tests.
+6. Start Milestone 3 before Milestone 2 if the first user-facing feature is single-system generation rather than map generation.
+
+## Open Decisions
+
+- Choose final module path.
+- Choose whether table source of truth should be YAML, JSON, CSV, or generated Go.
+- Decide how much provenance is exposed in public output versus internal traces.
+- Decide whether APIs should favor raw physical values, game-friendly classifications, or both.
+- Decide the first vertical slice: star-only generation, full single-system generation, or table/data extraction.
