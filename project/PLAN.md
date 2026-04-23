@@ -99,7 +99,7 @@ Completed:
 - `Trace` and `TraceEntry` record compact source provenance.
 - Foundation tests cover deterministic streams, state restoration, dice ranges, variation ranges, and unit conversions.
 
-## Milestone 2: Star Maps And Catalog Inputs
+## Milestone 2: Star Maps And Catalog Inputs [DONE]
 
 Status: complete
 
@@ -138,9 +138,9 @@ Deferred:
 
 - Rich file import adapters and later stellar-system generation remain out of scope for this milestone.
 
-## Milestone 3: Stellar Systems
+## Milestone 3: Stellar Systems [DONE]
 
-Status: not started
+Status: complete
 
 Book coverage:
 
@@ -170,6 +170,18 @@ Acceptance:
 
 - A caller can generate or specify a stellar system through Step Eight.
 - Each generated value can be traced to source step/table/formula metadata.
+
+Completed:
+
+- Added exported `Star`, `StarSystem`, `StellarComponent`, classification, evolution-stage, and orbit types.
+- Added `StarSystemInput` and `StellarComponentInput` so callers can provide fixed components, age, metallicity, and orbits.
+- Added deterministic fallback generation for component count, masses, age, metallicity, derived stellar values, classification, and companion orbits.
+- Added trace entries using compact step IDs only.
+- Added unit, invariant, fixed-input, and seeded golden tests for stellar-system foundations.
+
+Deferred:
+
+- Table-generated coefficients and richer evolved-star branches can replace the current compact heuristics without changing the exported result shape.
 
 ## Milestone 4: Planetary Systems
 
