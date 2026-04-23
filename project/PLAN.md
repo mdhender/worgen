@@ -183,9 +183,9 @@ Deferred:
 
 - Table-generated coefficients and richer evolved-star branches can replace the current compact heuristics without changing the exported result shape.
 
-## Milestone 4: Planetary Systems
+## Milestone 4: Planetary Systems [DONE]
 
-Status: not started
+Status: complete
 
 Book coverage:
 
@@ -215,6 +215,18 @@ Acceptance:
 
 - A caller can generate planets and satellites around supported stellar systems.
 - Generated systems are stable, ordered, and reproducible.
+
+Completed:
+
+- Added exported `PlanetarySystem`, `ProtoplanetaryDisk`, `Orbit`, `Planet`, `Satellite`, and input types.
+- Added deterministic fallback generation for disk values, orbital radii, masses, eccentricities, physical parameters, and natural satellites.
+- Added hooks for callers to pin disk, planet, orbit, physical, and satellite values.
+- Added compact trace entries for the Milestone 4 planetary stages.
+- Added fixed-input, invariant, helper, and seeded golden tests for planetary-system foundations.
+
+Deferred:
+
+- Detailed table-backed formation branches and surface-condition outputs remain out of scope for this milestone.
 
 ## Milestone 5: World Surface Conditions
 
