@@ -278,7 +278,7 @@ Deferred:
 
 - Detailed atmospheric composition, calendars beyond raw periods, and special-case climate tuning remain out of scope for this milestone.
 
-## Milestone 6: Special Cases
+## Milestone 6: Special Cases [DONE]
 
 Status: complete
 
@@ -329,7 +329,7 @@ Deferred:
 
 ## Milestone 7: Tables And Data Pipeline
 
-Status: not started
+Status: in progress
 
 Deliverables:
 
@@ -348,6 +348,16 @@ Acceptance:
 
 - Every implemented table has an ID, source page, source step, units, and validation rules.
 - Generated code is reproducible.
+
+Completed:
+
+- Added exported table metadata, column, range, and validation-rule structures.
+- Added validation helpers for compact IDs, source metadata, units, duplicate columns, range gaps, and range overlaps.
+- Added synthetic table fixtures and tests without extracting source table contents.
+
+Deferred:
+
+- PDF table inventory, machine-readable source files, parser tooling, and generated Go accessors remain out of scope for this first slice.
 
 ## Milestone 8: Tooling And Game-Engine Integration
 
