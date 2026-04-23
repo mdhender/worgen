@@ -139,3 +139,51 @@ func TestUnmarshalBinary_RestoresSamePRNG(t *testing.T) {
 		t.Fatalf("restored same PRNG produced %d, want %d", got, want)
 	}
 }
+
+func TestDiceRanges(t *testing.T) {
+	p := NewFromSeed(42, 43)
+	tests := []struct {
+		name string
+		roll func() int
+		low  int
+		high int
+	}{
+		{name: "d6", roll: func() int { return p.D6(1) }, low: 1, high: 6},
+		{name: "2d6", roll: func() int { return p.D6(2) }, low: 2, high: 12},
+		{name: "3d6", roll: func() int { return p.D6(3) }, low: 3, high: 18},
+		{name: "d100", roll: func() int { return p.D100(1) }, low: 1, high: 100},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			for i := 0; i < 1_000; i++ {
+				got := tt.roll()
+				if got < tt.low || got > tt.high {
+					t.Fatalf("roll = %d, want range [%d,%d]", got, tt.low, tt.high)
+				}
+			}
+		})
+	}
+}
+
+func TestPercentileRange(t *testing.T) {
+	p := NewFromSeed(42, 43)
+	for i := 0; i < 1_000; i++ {
+		got := p.Percentile()
+		if got < 0.01 || got > 1.0 {
+			t.Fatalf("Percentile() = %g, want range [0.01,1.0]", got)
+		}
+	}
+}
+
+func TestVariationRanges(t *testing.T) {
+	p := NewFromSeed(42, 43)
+	for i := 0; i < 1_000; i++ {
+		if got := p.Vary5Percent(100); got < 0.95*100 || got > 1.05*100 {
+			t.Fatalf("Vary5Percent(100) = %g, want range [95,105]", got)
+		}
+		if got := p.Vary10Percent(100); got < 0.90*100 || got > 1.10*100 {
+			t.Fatalf("Vary10Percent(100) = %g, want range [90,110]", got)
+		}
+	}
+}

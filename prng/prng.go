@@ -99,6 +99,10 @@ func (p *PRNG) D100(n int) int {
 	return result
 }
 
+func (p *PRNG) Percentile() float64 {
+	return float64(p.D100(1)) / 100.0
+}
+
 func (p *PRNG) Float64() float64 {
 	return p.r.Float64()
 }
@@ -117,11 +121,11 @@ func (p *PRNG) Split() *PRNG {
 }
 
 func (p *PRNG) Vary5Percent(x int) float64 {
-	return float64(93*x+p.D6(2)) / 100.0
+	return float64(x) * (0.93 + float64(p.D6(2))/100.0)
 }
 
 func (p *PRNG) Vary10Percent(x int) float64 {
-	return float64(86*x+p.D6(4)) / 100.0
+	return float64(x) * (0.86 + float64(p.D6(4))/100.0)
 }
 
 // Roll returns a uniformly distributed random integer in the range [low, high] (inclusive on both ends).

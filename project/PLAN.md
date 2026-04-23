@@ -33,7 +33,7 @@ Suggested directories:
 - `testdata/golden`: golden outputs for worked examples and seeded generation.
 - `docs`: design notes, source traceability, and implementation decisions.
 
-## Milestone 0: Project Bootstrap
+## Milestone 0: Project Bootstrap [DONE]
 
 Status: complete
 
@@ -61,9 +61,9 @@ Completed:
 - README defines scope, non-goals, and a minimal usage example.
 - Source-traceability convention is documented in `project/CONVENTIONS.md`.
 
-## Milestone 1: Foundations
+## Milestone 1: Foundations [DONE]
 
-Status: not started
+Status: complete
 
 Scope:
 
@@ -89,6 +89,15 @@ Acceptance:
 
 - All random generation can be reproduced from a seed.
 - Foundation APIs are independent of any specific star or planet procedure.
+
+Completed:
+
+- `prng` provides deterministic PCG-backed random generation, split streams, and binary state save/restore.
+- Dice helpers cover `d6`, `2d6`, `3d6`, `d100`, and percentile rolls.
+- Expected-value variation helpers cover 5% and 10% ranges.
+- Common unit types and constants are available in the root package.
+- `Trace` and `TraceEntry` record compact source provenance.
+- Foundation tests cover deterministic streams, state restoration, dice ranges, variation ranges, and unit conversions.
 
 ## Milestone 2: Star Maps And Catalog Inputs
 
